@@ -4,6 +4,7 @@
 #include <chrono>
 #include <ctime>
 #include <iomanip>
+#include <unistd.h>
 
 
 class Task 
@@ -22,15 +23,22 @@ class Task
         TaskType m_taskType;
         std::chrono::time_point<std::chrono::system_clock> m_startTime;
 
+        int m_hours;
+        int m_mins;
+        int m_secs;
+
     public:
-        Task(const TaskType tasktype) : m_taskType (tasktype) 
+        Task(const TaskType tasktype, int hours, int mins, int secs) 
+        : m_taskType (tasktype)
+        , m_hours (hours)
+        , m_mins (mins)
+        , m_secs (secs)
         {
             m_startTime = std::chrono::system_clock::now();
            const std::time_t t_c = std::chrono::system_clock::to_time_t(m_startTime);
         }
 
-        ~Task();
+        ~Task() = default;
 
-        void endTask();
 
 };
