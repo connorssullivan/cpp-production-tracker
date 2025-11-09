@@ -28,7 +28,7 @@ class Task
         int m_secs;
 
     public:
-        Task(const TaskType tasktype, int hours, int mins, int secs) 
+        Task(const TaskType tasktype, int hours=0, int mins=0, int secs=0) 
         : m_taskType (tasktype)
         , m_hours (hours)
         , m_mins (mins)
